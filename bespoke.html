@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BESPOKE SERVICES | SHAHI VIRASAT Design Atelier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        /* --- Bespoke Hero --- */
+        .bespoke-hero {
+            padding: 22rem 0 15rem;
+            background: linear-gradient(rgba(42, 2, 2, 0.7), rgba(42, 2, 2, 0.9)), url('shuddh_sona_bridal_necklace_1777546358951.png') center/cover fixed;
+            text-align: center; color: var(--ivory);
+            position: relative;
+            overflow: hidden;
+        }
+        .bespoke-hero h1 { color: var(--gold-light); font-size: clamp(3rem, 10vw, 6rem); margin-bottom: 2rem; }
+        
+        .gold-dust-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 5;
+        }
+
+        /* --- Content --- */
+        .bespoke-section { padding: 15rem 0; position: relative; }
+        .bespoke-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 8rem; align-items: center; }
+        
+        .bespoke-text h2 { font-size: 4rem; margin-bottom: 3rem; }
+        .bespoke-text p { font-size: 1.2rem; line-height: 2; margin-bottom: 2.5rem; }
+        
+        .bespoke-img-frame {
+            position: relative;
+            padding: 2rem;
+            border: 1px solid var(--gold-primary);
+        }
+        .bespoke-img-frame img { 
+            width: 100%; 
+            height: 700px; 
+            object-fit: cover; 
+            box-shadow: var(--luxury-shadow);
+        }
+        
+        .bespoke-img-frame::after {
+            content: '';
+            position: absolute;
+            top: -20px; right: -20px;
+            width: 100px; height: 100px;
+            border-top: 3px solid var(--gold-light);
+            border-right: 3px solid var(--gold-light);
+        }
+
+        /* --- Process Steps --- */
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+            margin-top: 10rem;
+        }
+        .step-item {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--gold-primary);
+        }
+        .step-num {
+            font-family: 'Cinzel';
+            font-size: 3rem;
+            color: var(--gold-primary);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        @media (max-width: 1024px) { 
+            .bespoke-hero { padding: 15rem 0 8rem; }
+            .bespoke-grid { grid-template-columns: 1fr; gap: 4rem; text-align: center; } 
+            .step-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .bespoke-img-frame img { height: 500px; }
+        }
+        @media (max-width: 768px) {
+            .bespoke-hero h1 { font-size: 2.8rem; }
+            .bespoke-hero .serif { font-size: 1.1rem !important; letter-spacing: 0.3em !important; }
+            .bespoke-section { padding: 8rem 0; }
+            .bespoke-text h2 { font-size: 2.5rem; margin-bottom: 2rem; }
+            .bespoke-text p { font-size: 1rem; line-height: 1.8; }
+            .bespoke-img-frame { padding: 1rem; }
+            .bespoke-img-frame img { height: 350px; }
+            .step-grid { grid-template-columns: 1fr; margin-top: 5rem; }
+            .step-item { padding: 3rem 1rem; }
+            section[style*="background: var(--deep-maroon)"] h2 { font-size: 2.5rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar" class="page-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SHAHI</a>
+            <div class="nav-links">
+                <a href="collections.html">Virasat</a>
+                <a href="heritage.html">Parampara</a>
+                <a href="bespoke.html">Bespoke</a>
+                <a href="contact.html">Sampark</a>
+            </div>
+            <div class="nav-cta-wrap">
+                <a href="contact.html" class="nav-cta">Consultation</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bespoke-hero">
+        <div class="jaali-pattern" style="opacity: 0.15;"></div>
+        <div class="gold-dust-container" id="gold-dust"></div>
+        <div class="container reveal">
+            <p class="serif" style="letter-spacing: 0.8em; color: var(--gold-primary); font-weight: 700;">A PERSONAL VIRASAT</p>
+            <h1 class="gold-gradient-text shimmer-text">The Art of Bespoke</h1>
+            <div class="ornamental-divider" style="background: var(--gold-light); width: 300px;"></div>
+            <p class="serif" style="font-size: 1.5rem; letter-spacing: 0.4em; color: var(--ivory-dark); opacity: 0.8;">"Your Dream, Crafted in Pure Gold"</p>
+        </div>
+    </header>
+
+    <section class="bespoke-section">
+        <div class="jaali-pattern" style="opacity: 0.08;"></div>
+        <div class="container">
+            <div class="bespoke-grid">
+                <div class="bespoke-text reveal">
+                    <span style="color: var(--royal-red); font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.9rem; display: block; margin-bottom: 2rem;">Design Atelier</span>
+                    <h2 class="shimmer-text">One-of-a-Kind <br>Masterpieces</h2>
+                    <p>Every bride is unique, and her jewellery should be no different. At Shahi Virasat, we offer a dedicated Bespoke Service where you can collaborate directly with our master designers to create a piece that is truly yours.</p>
+                    <p>From reimagining ancestral heirlooms to creating new traditions from scratch, our atelier is where your vision takes physical form in shuddh sona and the world's most exquisite gemstones.</p>
+                    <a href="contact.html" class="cta-premium">Request Private Session</a>
+                </div>
+                <div class="bespoke-img-frame reveal">
+                    <img src="karigari_heritage_red_gold_1777546344143.png" alt="Bespoke Design Process">
+                </div>
+            </div>
+
+            <div class="step-grid">
+                <div class="step-item reveal">
+                    <span class="step-num">I</span>
+                    <h4 class="serif">Conceptualize</h4>
+                    <p>Share your vision, references, or family stories with our creative directors.</p>
+                </div>
+                <div class="step-item reveal">
+                    <span class="step-num">II</span>
+                    <h4 class="serif">Blueprints</h4>
+                    <p>Receive hand-painted technical gouache renderings of your design.</p>
+                </div>
+                <div class="step-item reveal">
+                    <span class="step-num">III</span>
+                    <h4 class="serif">Creation</h4>
+                    <p>Watch your vision come to life in our Jaipur atelier over 300+ artisan hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 15rem 0; text-align: center; background: var(--deep-maroon); position: relative;">
+        <div class="jaali-pattern" style="opacity: 0.15;"></div>
+        <div class="container reveal">
+            <h2 style="color: var(--gold-light); font-size: 4rem; margin-bottom: 3rem;" class="shimmer-text">Begin Your Journey</h2>
+            <p style="color: var(--ivory); opacity: 0.8; margin-bottom: 5rem; max-width: 650px; margin-left: auto; margin-right: auto; font-size: 1.2rem;">Book a private session at our Jaipur or Delhi ateliers to start the design of your custom heirloom.</p>
+            <a href="contact.html" class="btn btn-gold" style="padding: 1.5rem 4rem; font-size: 1rem;">Book Appointment</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h2>SHAHI</h2>
+                    <p style="opacity: 0.7; line-height: 2;">Preserving the soul of Indian craftsmanship since 1924. Our ateliers in Jaipur house the most skilled master karigars dedicated to heirloom excellence.</p>
+                    <div style="display: flex; gap: 1.5rem; margin-top: 3rem;">
+                        <a href="#" class="social-glow">FB</a>
+                        <a href="#" class="social-glow">IG</a>
+                        <a href="#" class="social-glow">TW</a>
+                        <a href="#" class="social-glow">YT</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="heritage.html">Our Heritage</a></li>
+                        <li><a href="bespoke.html">Bespoke Jewelry</a></li>
+                        <li><a href="contact.html">Sampark</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Booking</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Exchange Policy</a></li>
+                        <li><a href="#">Jewelry Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>The Atelier</h4>
+                    <p style="opacity: 0.7; margin-bottom: 1.5rem; font-size: 0.9rem;">Johari Bazaar, Jaipur,<br>Rajasthan, India 302003</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Phone: +91 141 2548 7700<br>Email: royal@shahi.in</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Shahi Virasat Jewels. All Rights Reserved. Crafted with Royal Pride.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Floating Gold Dust Effect
+        const dustContainer = document.getElementById('gold-dust');
+        if (dustContainer) {
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 3 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = 'var(--gold-light)';
+                particle.style.borderRadius = '50%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.opacity = Math.random() * 0.5;
+                particle.style.filter = 'blur(1px)';
+                
+                particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 0.5 },
+                    { transform: `translate(${Math.random() * 100 - 50}px, -${Math.random() * 100 + 100}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 5000 + 5000,
+                    iterations: Infinity,
+                    easing: 'ease-in-out'
+                });
+                
+                dustContainer.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>

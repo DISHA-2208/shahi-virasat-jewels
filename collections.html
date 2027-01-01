@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRASAT COLLECTIONS | SHAHI VIRASAT Royal Jewellery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        /* --- Page Header (Masterpiece) --- */
+        .collections-hero {
+            padding: 20rem 0 12rem;
+            background: linear-gradient(rgba(42, 2, 2, 0.7), rgba(42, 2, 2, 0.9)), url('shuddh_sona_bridal_necklace_1777546358951.png') center/cover fixed;
+            text-align: center; color: var(--ivory);
+            position: relative;
+        }
+        .collections-hero h1 { 
+            color: var(--gold-light); 
+            font-size: clamp(3rem, 8vw, 6rem); 
+            margin-bottom: 2rem; 
+            text-shadow: 0 10px 40px rgba(0,0,0,0.5); 
+        }
+        .collections-hero p { 
+            letter-spacing: 0.6em; 
+            text-transform: uppercase; 
+            font-size: 1rem; 
+            color: var(--gold-primary); 
+            font-weight: 700;
+        }
+
+        /* --- Filter Tabs (Enhanced) --- */
+        .category-tabs { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            gap: 1rem; 
+            padding: 2.5rem 0; 
+            background: rgba(255, 248, 240, 0.95); 
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--ivory-dark); 
+            position: sticky; 
+            top: 70px; 
+            z-index: 900; 
+            transition: var(--transition-royal);
+        }
+
+        .category-tabs.scrolled {
+            box-shadow: 0 20px 50px rgba(74, 4, 4, 0.12);
+            padding: 1.5rem 0;
+        }
+
+        .tab { 
+            padding: 0.8rem 2rem; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            letter-spacing: 0.3em; 
+            font-size: 0.75rem; 
+            font-weight: 700; 
+            color: var(--deep-maroon); 
+            border: 1px solid transparent; 
+            transition: var(--transition-royal);
+            position: relative;
+        }
+
+        .tab:hover { color: var(--royal-red); }
+        
+        .tab.active { 
+            background: var(--gold-foil); 
+            color: var(--deep-maroon); 
+            box-shadow: var(--gold-glow);
+            transform: scale(1.05);
+        }
+
+        .tab-separator { width: 4px; height: 4px; background: var(--gold-primary); border-radius: 50%; opacity: 0.3; }
+
+        /* --- Product Grid (Masterpiece) --- */
+        .collection-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 4rem; 
+            padding: 10rem 0; 
+        }
+
+        .product-card { 
+            background: white; 
+            padding: 0; 
+            border: 1px solid var(--ivory-dark); 
+            text-align: center; 
+            transition: var(--transition-royal); 
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        .product-card:hover { 
+            transform: translateY(-20px); 
+            border-color: var(--gold-primary); 
+            box-shadow: var(--luxury-shadow), var(--gold-glow); 
+        }
+
+        .product-img-wrap {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+            background: #f9f9f9;
+        }
+
+        .product-img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1); 
+        }
+
+        .product-card:hover .product-img { transform: scale(1.1); }
+
+        .product-info {
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        .product-card h3 { font-size: 1.8rem; color: var(--deep-maroon); margin-bottom: 1rem; }
+        
+        .product-meta {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--gold-primary);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product-price { 
+            color: var(--royal-red); 
+            font-weight: 700; 
+            font-size: 1.5rem; 
+            margin-bottom: 2.5rem; 
+            display: block; 
+            font-family: 'Cinzel';
+        }
+
+        .view-masterpiece-btn { 
+            display: inline-block; 
+            padding: 1.2rem 3rem; 
+            background: var(--deep-maroon); 
+            color: var(--gold-light); 
+            text-decoration: none; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 0.3em; 
+            font-size: 0.7rem; 
+            transition: 0.4s;
+            width: 100%;
+        }
+
+        .view-masterpiece-btn:hover { 
+            background: var(--gold-primary); 
+            color: var(--deep-maroon); 
+        }
+
+        /* --- Shimmer Effect --- */
+        .shimmer-overlay {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transform: skewX(-25deg);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .product-card:hover .shimmer-overlay {
+            animation: cardShimmer 2s infinite;
+        }
+
+        @keyframes cardShimmer {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        /* --- Promise Section (Redesigned) --- */
+        .promise-section { padding: 15rem 0; background: var(--deep-maroon); color: var(--ivory); text-align: center; position: relative; }
+        .promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5rem; margin-top: 8rem; }
+        
+        .promise-card {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 5rem 3rem;
+            transition: var(--transition-royal);
+        }
+
+        .promise-card:hover {
+            border-color: var(--gold-light);
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-10px);
+        }
+
+        .promise-card h3 { color: var(--gold-light); margin-bottom: 2rem; font-size: 1.5rem; }
+        .promise-card p { opacity: 0.7; font-size: 1rem; line-height: 1.8; }
+
+        @media (max-width: 1024px) { 
+            .collections-hero { padding: 15rem 0 8rem; }
+            .collection-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .promise-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .product-img-wrap { height: 400px; }
+        }
+        @media (max-width: 768px) { 
+            .collections-hero { padding: 12rem 0 6rem; }
+            .collections-hero h1 { font-size: 3rem; }
+            .collections-hero p[style*="font-family"] { font-size: 1.1rem !important; padding: 0 5%; }
+            
+            .category-tabs { 
+                justify-content: flex-start; 
+                overflow-x: auto; 
+                padding: 1.5rem; 
+                gap: 1rem; 
+                scrollbar-width: none; 
+                -ms-overflow-style: none;
+            }
+            .category-tabs::-webkit-scrollbar { display: none; }
+            .tab { flex-shrink: 0; padding: 0.6rem 1.5rem; font-size: 0.7rem; }
+            .tab-separator { display: none; }
+            
+            .collection-grid { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 0; } 
+            .product-img-wrap { height: 350px; }
+            .product-card h3 { font-size: 1.5rem; }
+            
+            .promise-section { padding: 8rem 0; }
+            .promise-grid { grid-template-columns: 1fr; margin-top: 4rem; }
+            .promise-card { padding: 3rem 2rem; }
+            .promise-card h3 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corner Ornaments -->
+    <div class="corner-ornament corner-tl"></div>
+    <div class="corner-ornament corner-tr"></div>
+    <div class="corner-ornament corner-bl"></div>
+    <div class="corner-ornament corner-br"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="page-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SHAHI</a>
+            <div class="nav-links">
+                <a href="collections.html">Virasat</a>
+                <a href="heritage.html">Parampara</a>
+                <a href="bespoke.html">Bespoke</a>
+                <a href="contact.html">Sampark</a>
+            </div>
+            <div class="nav-cta-wrap">
+                <a href="contact.html" class="nav-cta">Consultation</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Masterpiece Header -->
+    <header class="collections-hero">
+        <div class="jaali-pattern" style="opacity: 0.1;"></div>
+        <div class="container">
+            <div class="reveal">
+                <p>The Signature Treasure</p>
+                <h1 class="shimmer-text gold-gradient-text">Virasat Collections</h1>
+                <div class="ornamental-divider" style="background: var(--gold-light); width: 250px;"></div>
+                <p style="text-transform: none; font-size: 1.3rem; opacity: 0.9; max-width: 800px; margin: 2rem auto; font-family: 'Playfair Display', serif; font-style: italic; color: var(--ivory); letter-spacing: normal;">"Traditional masterpieces curated for the modern queen. Every piece is a testament to India's royal legacy."</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Tabs (Masterpiece) -->
+    <div class="category-tabs" id="filter-bar">
+        <div class="tab active">All Collections</div>
+        <div class="tab-separator"></div>
+        <div class="tab">Bridal Luxe</div>
+        <div class="tab-separator"></div>
+        <div class="tab">Kundan Art</div>
+        <div class="tab-separator"></div>
+        <div class="tab">Temple Gold</div>
+        <div class="tab-separator"></div>
+        <div class="tab">Heirloom Polki</div>
+    </div>
+
+    <!-- Product Grid -->
+    <section class="container" style="padding-top: 0;">
+        <div class="collection-grid" id="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card reveal" data-category="Bridal Luxe">
+                <div class="product-img-wrap">
+                    <img src="shuddh_sona_bridal_necklace_1777546358951.png" alt="Bridal" class="product-img">
+                    <div class="shimmer-overlay"></div>
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <span>185.50 GMS</span>
+                        <span style="opacity: 0.3;">|</span>
+                        <span>22KT GOLD</span>
+                    </div>
+                    <h3>Virasat Bridal Haar</h3>
+                    <span class="product-price">₹ 7,50,000</span>
+                    <a href="product.html" class="view-masterpiece-btn">Enquire Now</a>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card reveal" data-category="Kundan Art">
+                <div class="product-img-wrap">
+                    <img src="kundan_art_set_red_gold_1777546488726.png" alt="Kundan" class="product-img">
+                    <div class="shimmer-overlay"></div>
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <span>120.20 GMS</span>
+                        <span style="opacity: 0.3;">|</span>
+                        <span>24KT KUNDAN</span>
+                    </div>
+                    <h3>Kundan Emerald Set</h3>
+                    <span class="product-price">₹ 4,20,000</span>
+                    <a href="product.html" class="view-masterpiece-btn">Enquire Now</a>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card reveal" data-category="Temple Gold">
+                <div class="product-img-wrap">
+                    <img src="temple_gold_jewellery_lakshmi_1777546503654.png" alt="Temple" class="product-img">
+                    <div class="shimmer-overlay"></div>
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <span>95.40 GMS</span>
+                        <span style="opacity: 0.3;">|</span>
+                        <span>TEMPLE GOLD</span>
+                    </div>
+                    <h3>Lakshmi Temple Mala</h3>
+                    <span class="product-price">₹ 2,90,000</span>
+                    <a href="product.html" class="view-masterpiece-btn">Enquire Now</a>
+                </div>
+            </div>
+            <!-- Product 4 -->
+            <div class="product-card reveal" data-category="Bridal Luxe">
+                <div class="product-img-wrap">
+                    <img src="mayura_peacock_choker_gold_1777546519414.png" alt="Choker" class="product-img">
+                    <div class="shimmer-overlay"></div>
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <span>140.00 GMS</span>
+                        <span style="opacity: 0.3;">|</span>
+                        <span>MEENAKARI</span>
+                    </div>
+                    <h3>Mayura Peacock Choker</h3>
+                    <span class="product-price">₹ 5,80,000</span>
+                    <a href="product.html" class="view-masterpiece-btn">Enquire Now</a>
+                </div>
+            </div>
+            <!-- Product 5 -->
+            <div class="product-card reveal" data-category="Heirloom Polki">
+                <div class="product-img-wrap">
+                    <img src="swarna_gold_jhumka_pearls_1777546535287.png" alt="Jhumka" class="product-img">
+                    <div class="shimmer-overlay"></div>
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <span>45.50 GMS</span>
+                        <span style="opacity: 0.3;">|</span>
+                        <span>POLKI ART</span>
+                    </div>
+                    <h3>Swarna Pearl Jhumka</h3>
+                    <span class="product-price">₹ 1,45,000</span>
+                    <a href="product.html" class="view-masterpiece-btn">Enquire Now</a>
+                </div>
+            </div>
+            <!-- Product 6 -->
+            <div class="product-card reveal" data-category="Kundan Art">
+                <div class="product-img-wrap">
+                    <img src="noor_e_kangan_gold_bangles_1777546551460.png" alt="Kangan" class="product-img">
+                    <div class="shimmer-overlay"></div>
+                </div>
+                <div class="product-info">
+                    <div class="product-meta">
+                        <span>88.00 GMS</span>
+                        <span style="opacity: 0.3;">|</span>
+                        <span>FILIGREE GOLD</span>
+                    </div>
+                    <h3>Noor-e-Kangan Set</h3>
+                    <span class="product-price">₹ 3,20,000</span>
+                    <a href="product.html" class="view-masterpiece-btn">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shahi Promise (Masterpiece) -->
+    <section class="promise-section">
+        <div class="jaali-pattern" style="opacity: 0.1;"></div>
+        <div class="container">
+            <div class="reveal">
+                <span style="color: var(--gold-primary); letter-spacing: 0.5em; text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 2rem;">Trust & Excellence</span>
+                <h2 class="shimmer-text" style="color: var(--gold-light); font-size: 4rem;">The Shahi Promise</h2>
+                <div class="ornamental-divider" style="background: var(--gold-light); width: 200px;"></div>
+            </div>
+            
+            <div class="promise-grid">
+                <div class="promise-card reveal">
+                    <h3 class="serif">BIS Hallmarked</h3>
+                    <p>Every masterpiece is certified for purity and authenticity by the Bureau of Indian Standards, ensuring absolute peace of mind.</p>
+                </div>
+                <div class="promise-card reveal" style="border-color: var(--gold-light); background: rgba(255,255,255,0.03);">
+                    <h3 class="serif">Lifetime Value</h3>
+                    <p>Our heirlooms are crafted to appreciate in both material and sentimental value, passed down from one generation to the next.</p>
+                </div>
+                <div class="promise-card reveal">
+                    <h3 class="serif">Royal Delivery</h3>
+                    <p>Complimentary, fully-insured white-glove delivery experience to your doorstep, anywhere in the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h2>SHAHI</h2>
+                    <p style="opacity: 0.7; line-height: 2;">Preserving the soul of Indian craftsmanship since 1924. Our ateliers in Jaipur house the most skilled master karigars dedicated to heirloom excellence.</p>
+                    <div style="display: flex; gap: 1.5rem; margin-top: 3rem;">
+                        <a href="#" class="social-glow">FB</a>
+                        <a href="#" class="social-glow">IG</a>
+                        <a href="#" class="social-glow">TW</a>
+                        <a href="#" class="social-glow">YT</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="heritage.html">Our Heritage</a></li>
+                        <li><a href="bespoke.html">Bespoke Jewelry</a></li>
+                        <li><a href="contact.html">Sampark</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Booking</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Exchange Policy</a></li>
+                        <li><a href="#">Jewelry Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>The Atelier</h4>
+                    <p style="opacity: 0.7; margin-bottom: 1.5rem; font-size: 0.9rem;">Johari Bazaar, Jaipur,<br>Rajasthan, India 302003</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Phone: +91 141 2548 7700<br>Email: royal@shahi.in</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Shahi Virasat Jewels. All Rights Reserved. Crafted with Royal Pride.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const products = document.querySelectorAll('.product-card');
+        const filterBar = document.getElementById('filter-bar');
+
+        // Scroll effect for filter bar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                filterBar.classList.add('scrolled');
+            } else {
+                filterBar.classList.remove('scrolled');
+            }
+        });
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const filter = tab.textContent.trim();
+                
+                products.forEach(product => {
+                    const category = product.dataset.category;
+                    if (filter === 'All Collections' || category === filter) {
+                        product.style.display = 'block';
+                        setTimeout(() => product.style.opacity = '1', 10);
+                    } else {
+                        product.style.opacity = '0';
+                        setTimeout(() => product.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

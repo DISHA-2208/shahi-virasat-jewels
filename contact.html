@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMPARK | SHAHI VIRASAT - Royal Consultation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        /* --- Masterpiece Hero (Matching Parampara) --- */
+        .masterpiece-hero { 
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(42, 2, 2, 0.75), rgba(42, 2, 2, 0.9)), url('heritage_jewellery_craftsmanship_1777545386728.png') center/cover fixed;
+            text-align: center;
+            color: var(--ivory);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mandala-bg {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: url('https://www.transparenttextures.com/patterns/mandala.png');
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateMandala 60s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes rotateMandala {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-title-wrap {
+            position: relative;
+            z-index: 10;
+        }
+
+        .masterpiece-hero h1 { 
+            font-size: clamp(4rem, 10vw, 8rem);
+            color: var(--gold-light);
+            line-height: 0.9;
+            margin: 2rem 0;
+            filter: drop-shadow(0 10px 40px rgba(0,0,0,0.8));
+        }
+
+        .gold-dust-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 5;
+        }
+
+        /* --- Refined Consultation Section --- */
+        .consultation-section {
+            padding: 15rem 0;
+            background: var(--deep-maroon);
+            position: relative;
+            color: var(--ivory);
+        }
+
+        .consultation-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 8rem;
+            align-items: flex-start;
+        }
+
+        .contact-details-box {
+            padding: 5rem 4rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            position: relative;
+        }
+
+        .contact-details-box::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; width: 40px; height: 40px;
+            border-top: 2px solid var(--gold-primary);
+            border-left: 2px solid var(--gold-primary);
+        }
+
+        .boutique-card {
+            margin-bottom: 4rem;
+        }
+
+        .boutique-card h3 {
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .boutique-card p {
+            opacity: 0.7;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Form Styling (Masterpiece) */
+        .form-wrap {
+            padding: 6rem;
+            background: white;
+            color: var(--text-dark);
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+
+        .form-wrap::after {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid rgba(197, 160, 40, 0.2);
+            pointer-events: none;
+        }
+
+        .form-header {
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-size: 3rem;
+            color: var(--deep-maroon);
+            margin-bottom: 1rem;
+        }
+
+        .form-header span {
+            color: var(--gold-primary);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .shahi-input-group {
+            margin-bottom: 4rem;
+        }
+
+        .shahi-input-group label {
+            display: block;
+            font-family: 'Cinzel';
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .shahi-input-group input, 
+        .shahi-input-group select, 
+        .shahi-input-group textarea {
+            width: 100%;
+            padding: 1.5rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(74, 4, 4, 0.1);
+            font-family: 'Playfair Display';
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .shahi-input-group input:focus, 
+        .shahi-input-group textarea:focus {
+            border-bottom-color: var(--gold-primary);
+            padding-left: 1rem;
+        }
+
+        .submit-btn-royal {
+            width: 100%;
+            padding: 2.2rem;
+            background: var(--deep-maroon);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-primary);
+            font-family: 'Cinzel';
+            letter-spacing: 0.6em;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            font-size: 1rem;
+        }
+
+        .submit-btn-royal:hover {
+            background: var(--gold-primary);
+            color: var(--deep-maroon);
+            transform: translateY(-5px);
+            box-shadow: var(--gold-glow);
+        }
+
+        @media (max-width: 1024px) {
+            .consultation-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .form-wrap { padding: 4rem 2rem; }
+            .masterpiece-hero h1 { font-size: 3.5rem; }
+        }
+        @media (max-width: 768px) {
+            .masterpiece-hero { height: auto; min-height: 70vh; padding: 120px 0 60px; }
+            .masterpiece-hero h1 { font-size: 2.8rem; }
+            .masterpiece-hero .serif { font-size: 1.1rem !important; letter-spacing: 0.3em !important; }
+            
+            .consultation-section { padding: 8rem 0; }
+            .contact-details-box { padding: 3rem 2rem; }
+            .boutique-card h3 { font-size: 1.3rem; }
+            
+            .form-wrap { padding: 3rem 1.5rem; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+            .form-header h2 { font-size: 2.2rem; }
+            
+            .shahi-input-group { margin-bottom: 2.5rem; }
+            .shahi-input-group input, .shahi-input-group select, .shahi-input-group textarea { font-size: 1.1rem; }
+            
+            .submit-btn-royal { padding: 1.5rem; font-size: 0.9rem; letter-spacing: 0.3em; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar" class="page-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SHAHI</a>
+            <div class="nav-links">
+                <a href="collections.html">Virasat</a>
+                <a href="heritage.html">Parampara</a>
+                <a href="bespoke.html">Bespoke</a>
+                <a href="contact.html">Sampark</a>
+            </div>
+            <div class="nav-cta-wrap">
+                <a href="contact.html" class="nav-cta">Consultation</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Masterpiece Hero (Matching Parampara) -->
+    <header class="masterpiece-hero">
+        <div class="mandala-bg"></div>
+        <div class="gold-dust-container" id="gold-dust"></div>
+        <div class="container">
+            <div class="hero-title-wrap reveal">
+                <span class="serif" style="letter-spacing: 0.8em; color: var(--gold-primary); font-weight: 700;">THE ROYAL CALLING</span>
+                <h1 class="gold-gradient-text shimmer-text">Sampark</h1>
+                <p class="serif" style="font-size: 1.5rem; letter-spacing: 0.4em; color: var(--ivory-dark); opacity: 0.8;">"Sadiyon Ki Kala, Aaj Aapke Saath"</p>
+                <div class="ornamental-divider" style="background: var(--gold-primary); width: 300px; margin: 3rem auto;"></div>
+            </div>
+        </div>
+        <div class="jaali-pattern"></div>
+    </header>
+
+    <!-- Integrated Consultation Section -->
+    <section class="consultation-section">
+        <div class="jaali-pattern" style="opacity: 0.15;"></div>
+        <div class="container">
+            <div class="consultation-grid">
+                <!-- Contact Details Info -->
+                <div class="contact-details reveal">
+                    <div class="contact-details-box">
+                        <span style="color: var(--gold-primary); letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; display: block; margin-bottom: 3rem;">OUR ATELIERS</span>
+                        
+                        <div class="boutique-card">
+                            <h3>Jaipur Atelier</h3>
+                            <p>12, Johari Bazar, Pink City, Rajasthan 302003</p>
+                            <p>P: +91 141 2548 7700</p>
+                            <p>E: jaipur@shahi.in</p>
+                        </div>
+
+                        <div class="boutique-card">
+                            <h3>New Delhi Suite</h3>
+                            <p>D-56, Defence Colony, New Delhi 110024</p>
+                            <p>P: +91 11 4567 8900</p>
+                        </div>
+
+                        <div class="boutique-card">
+                            <h3>Mumbai Boutique</h3>
+                            <p>Taj Mahal Palace, Apollo Bunder, Mumbai 400001</p>
+                            <p>P: +91 22 6665 3333</p>
+                        </div>
+
+                        <div style="margin-top: 6rem; padding-top: 3rem; border-top: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h4 class="serif" style="color: var(--gold-light); margin-bottom: 1rem;">World-wide Concierge</h4>
+                            <p style="font-size: 0.9rem; opacity: 0.6;">Our heritage consultants travel globally for private commissions. Request a private residence viewing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultation Form -->
+                <div class="form-wrap reveal">
+                    <div class="form-header">
+                        <span>Royal Invitation</span>
+                        <h2>Request Session</h2>
+                        <div class="ornamental-divider" style="width: 80px; margin: 2rem auto;"></div>
+                    </div>
+
+                    <form id="contactForm">
+                        <div class="shahi-input-group">
+                            <label>Royal Name</label>
+                            <input type="text" placeholder="Your Identity" required>
+                        </div>
+                        <div class="shahi-input-group">
+                            <label>Correspondence</label>
+                            <input type="email" placeholder="email@address.com" required>
+                        </div>
+                        <div class="shahi-input-group">
+                            <label>Secure Line</label>
+                            <input type="tel" placeholder="+91 00000 00000" required>
+                        </div>
+                        <div class="shahi-input-group">
+                            <label>Collection Interest</label>
+                            <select required>
+                                <option value="">Select a Vision</option>
+                                <option value="bridal">The Shahi Bridal Luxe</option>
+                                <option value="kundan">Signature Kundan Vidhi</option>
+                                <option value="temple">Temple Gold Heritage</option>
+                                <option value="bespoke">Bespoke Couture Design</option>
+                            </select>
+                        </div>
+                        <div class="shahi-input-group">
+                            <label>The Vision</label>
+                            <textarea rows="2" placeholder="Tell us about the masterpiece you envision..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn-royal">Transmit Invitation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h2>SHAHI</h2>
+                    <p style="opacity: 0.7; line-height: 2;">Preserving the soul of Indian craftsmanship since 1924.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="heritage.html">Our Heritage</a></li>
+                        <li><a href="bespoke.html">Bespoke Jewelry</a></li>
+                        <li><a href="contact.html">Sampark</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Exchange Policy</a></li>
+                        <li><a href="#">Care Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p style="opacity: 0.6; font-size: 0.8rem;">Johari Bazaar, Jaipur<br>royal@shahi.in</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Shahi Virasat Jewels. Crafted with Royal Pride.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Floating Gold Dust Effect (Matching Parampara)
+        const dustContainer = document.getElementById('gold-dust');
+        if (dustContainer) {
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 3 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = 'var(--gold-light)';
+                particle.style.borderRadius = '50%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.opacity = Math.random() * 0.6;
+                particle.style.filter = 'blur(1px)';
+                
+                particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 0.6 },
+                    { transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) scale(1.5)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 5000 + 5000,
+                    iterations: Infinity,
+                    easing: 'ease-in-out'
+                });
+                
+                dustContainer.appendChild(particle);
+            }
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerText = 'Transmitting...';
+            setTimeout(() => {
+                alert('Your request for a Royal Consultation has been received.');
+                this.reset();
+                btn.innerText = 'Transmit Invitation';
+            }, 1500);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+/* 
+    SHAHI VIRASAT - Global Stylesheet
+    Brand Identity: Royal, Luxurious, Traditional
+*/
+
+:root {
+    --royal-red: #8B0000;
+    --deep-maroon: #4A0404;
+    --gold-primary: #D4AF37;
+    --gold-light: #E3C57C;
+    --gold-foil: linear-gradient(135deg, #BF953F, #F5E6C4, #B38728, #E3C57C, #AA771C);
+    --ivory: #FFF8F0;
+    --ivory-dark: #F5E6C4;
+    --text-dark: #2A0202;
+    --transition-royal: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+    --section-padding: 12rem 0;
+    --container-width: 1300px;
+    --luxury-shadow: 0 40px 80px rgba(74, 4, 4, 0.12);
+    --gold-glow: 0 0 40px rgba(212, 175, 55, 0.5);
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--ivory);
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.8;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+h1, h2, h3, h4, .serif {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--deep-maroon);
+    font-weight: 700;
+}
+
+p {
+    font-size: 1rem;
+    color: inherit;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 5%;
+    width: 100%;
+}
+.mobile-stack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+}
+
+section {
+    padding: var(--section-padding);
+    position: relative;
+}
+
+/* --- Utility Classes --- */
+.text-center { text-align: center; }
+.gold-text { color: var(--gold-primary); }
+.white-text { color: var(--ivory); }
+
+.jaali-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--gold-primary) 0.8px, transparent 0.8px);
+    background-size: 35px 35px;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gold-gradient-text {
+    background: var(--gold-foil);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.shimmer-text {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-text::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-25deg);
+    animation: headingShimmer 6s infinite;
+}
+
+@keyframes headingShimmer {
+    0% { left: -100%; }
+    20% { left: 200%; }
+    100% { left: 200%; }
+}
+
+/* --- Decorative Corner SVG --- */
+.corner-ornament {
+    position: fixed;
+    width: 120px;
+    height: 120px;
+    z-index: 2000;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.corner-tl { top: 15px; left: 15px; border-top: 2px solid var(--gold-primary); border-left: 2px solid var(--gold-primary); border-radius: 5px 0 0 0; }
+.corner-tr { top: 15px; right: 15px; border-top: 2px solid var(--gold-primary); border-right: 2px solid var(--gold-primary); border-radius: 0 5px 0 0; }
+.corner-bl { bottom: 15px; left: 15px; border-bottom: 2px solid var(--gold-primary); border-left: 2px solid var(--gold-primary); border-radius: 0 0 0 5px; }
+.corner-br { bottom: 15px; right: 15px; border-bottom: 2px solid var(--gold-primary); border-right: 2px solid var(--gold-primary); border-radius: 0 0 5px 0; }
+
+/* --- Buttons --- */
+.btn {
+    padding: 1.2rem 3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: var(--transition-royal);
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.btn-gold {
+    background: linear-gradient(45deg, var(--gold-primary), var(--gold-light));
+    color: var(--deep-maroon);
+    border: none;
+}
+
+.btn-gold:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--gold-glow);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--deep-maroon);
+    border: 1px solid var(--deep-maroon);
+}
+
+.btn-outline-white {
+    background: transparent;
+    color: var(--ivory);
+    border: 1px solid var(--ivory);
+}
+
+.btn-outline-white:hover {
+    background: var(--ivory);
+    color: var(--deep-maroon);
+    transform: translateY(-5px);
+}
+
+/* --- Navigation --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 2rem 0;
+    transition: var(--transition-royal);
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+nav.scrolled, nav.page-nav {
+    padding: 1rem 0;
+    background: var(--deep-maroon);
+    border-bottom: 1px solid var(--gold-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--ivory);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.4em;
+    transition: 0.3s;
+}
+
+nav.scrolled .logo, nav.page-nav .logo {
+    color: var(--gold-light);
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-links a {
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.nav-cta {
+    padding: 0.8rem 2.2rem;
+    background: transparent;
+    color: var(--ivory);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--gold-primary);
+    transition: 0.3s;
+}
+
+nav.scrolled .nav-cta, nav.page-nav .nav-cta {
+    background: var(--gold-primary);
+    color: var(--deep-maroon);
+}
+
+/* --- Mobile Menu Toggle --- */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: var(--gold-light);
+    transition: 0.3s;
+}
+
+/* --- Footer --- */
+footer {
+    background: #2A0202;
+    color: var(--ivory);
+    padding: 10rem 0 4rem;
+    border-top: 5px solid var(--gold-primary);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 5rem;
+    margin-bottom: 6rem;
+}
+
+.footer-logo h2 {
+    color: var(--gold-light);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.footer-col h4 {
+    color: var(--gold-primary);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 1rem;
+}
+
+.footer-col ul li a {
+    color: rgba(255, 248, 240, 0.6);
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.footer-col ul li a:hover {
+    color: var(--gold-light);
+    padding-left: 10px;
+}
+
+.copyright {
+    text-align: center;
+    color: rgba(255, 248, 240, 0.3);
+    font-size: 0.8rem;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- Common Components --- */
+.ornamental-divider {
+    width: 200px;
+    height: 1px;
+    background: var(--gold-primary);
+    margin: 4rem auto;
+    position: relative;
+}
+
+.ornamental-divider::after {
+    content: '⬥';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold-primary);
+    background: var(--ivory);
+    padding: 0 10px;
+    font-size: 1.2rem;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 6rem;
+}
+
+.section-title span {
+    color: var(--gold-primary);
+    letter-spacing: 0.5em;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.section-title h2 {
+    font-size: 4rem;
+    margin: 1rem 0;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 1200px) {
+    :root {
+        --section-padding: 8rem 0;
+    }
+    .container {
+        max-width: 1000px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+
+    .section-title h2 {
+        font-size: 3rem;
+    }
+    
+    .mobile-stack {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 5rem 0;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--deep-maroon);
+        flex-direction: column;
+        padding: 3rem 2rem;
+        text-align: center;
+        gap: 2rem;
+        border-top: 1px solid var(--gold-primary);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-cta-wrap {
+        display: none;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .footer-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .section-title h2 {
+        font-size: 1.8rem;
+        letter-spacing: 0.1em;
+    }
+
+    .section-title span {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+    }
+
+    .mobile-stack {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+        padding: 0;
+    }
+
+    .pillar-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    .pillar-card {
+        padding: 2.5rem 1.5rem !important;
+    }
+
+    .pillar-card.offset-card {
+        transform: none !important;
+    }
+
+    .mobile-full-width {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .btn {
+        padding: 1rem 1.5rem;
+        width: 100%;
+        text-align: center;
+        font-size: 0.75rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Additional Mobile Polish */
+    .ornamental-divider {
+        margin: 2rem auto;
+        width: 100px;
+    }
+
+    .copyright {
+        padding: 2rem 1rem;
+        margin-top: 2rem;
+    }
+
+    .social-glow {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title h2 {
+        font-size: 1.6rem;
+        letter-spacing: 0.05em;
+    }
+    
+    .btn {
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+    }
+    
+    h1, h2, h3, h4 {
+        letter-spacing: 0.1em !important;
+    }
+}

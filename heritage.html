@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUR HERITAGE | SHAHI VIRASAT - Sadiyon ki Parampara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        /* Masterpiece Layered Styles */
+        .masterpiece-hero { 
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(42, 2, 2, 0.75), rgba(42, 2, 2, 0.9)), url('heritage_jewellery_craftsmanship_1777545386728.png') center/cover fixed;
+            text-align: center;
+            color: var(--ivory);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-section {
+            background: var(--deep-maroon);
+            color: var(--ivory);
+            padding: 15rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gold-leaf-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/gold-dust.png');
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .pillar-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+            margin-top: 8rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .pillar-card {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 5rem 3rem;
+            text-align: center;
+            transition: var(--transition-royal);
+            background: rgba(42, 2, 2, 0.4);
+            backdrop-filter: blur(10px);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .pillar-card.offset-card {
+            transform: translateY(-40px);
+            border: 2px solid var(--gold-light);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .pillar-card:hover {
+            border-color: var(--gold-light);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-50px);
+            box-shadow: var(--gold-glow);
+        }
+
+        .pillar-card h3 { 
+            color: var(--gold-light); 
+            margin-bottom: 2rem; 
+            font-size: 1.8rem; 
+        }
+
+        .pillar-card .motif-icon {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            color: var(--gold-primary);
+        }
+
+        .mandala-bg {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: url('https://www.transparenttextures.com/patterns/mandala.png');
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateMandala 60s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes rotateMandala {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-title-wrap {
+            position: relative;
+            z-index: 10;
+        }
+
+        .masterpiece-hero h1 { 
+            font-size: clamp(4rem, 10vw, 8rem);
+            color: var(--gold-light);
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 10px 40px rgba(0,0,0,0.8));
+        }
+
+        .gold-dust {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .motif-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 6rem;
+        }
+
+        .motif-card {
+            background: white;
+            padding: 4rem 2rem;
+            border: 1px solid var(--ivory-dark);
+            transition: var(--transition-royal);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .motif-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--luxury-shadow), var(--gold-glow);
+            border-color: var(--gold-primary);
+        }
+
+        .motif-icon {
+            font-size: 3rem;
+            color: var(--gold-primary);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        /* Enhanced Horizontal Timeline */
+        .timeline-wrapper {
+            position: relative;
+            overflow: hidden; /* Changed from overflow-x: auto to hide scrollbar while keeping drag */
+            padding: 15rem 0;
+            background: linear-gradient(to bottom, #fff, #fafafa, #fff);
+            cursor: grab;
+        }
+
+        .timeline-container {
+            display: flex;
+            width: fit-content;
+            min-width: 100%;
+            position: relative;
+            padding: 0 10%;
+            transition: transform 0.1s ease-out;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .timeline-line-progress {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 0%; /* Will animate with JS */
+            height: 2px;
+            background: var(--gold-primary);
+            transform: translateY(-50%);
+            z-index: 2;
+            box-shadow: 0 0 10px var(--gold-primary);
+        }
+
+        .timeline-item {
+            flex: 0 0 450px;
+            position: relative;
+            padding: 0 5rem;
+            text-align: center;
+            z-index: 3;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .timeline-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .timeline-item:hover .timeline-card {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 20px 40px rgba(74, 4, 4, 0.08);
+        }
+
+        .timeline-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            margin-bottom: 2rem;
+            filter: grayscale(100%) sepia(20%);
+            transition: 0.6s;
+        }
+
+        .timeline-item:hover .timeline-img {
+            filter: grayscale(0%);
+        }
+
+        /* Staggered positioning with images */
+        .timeline-item:nth-child(odd) { transform: translateY(8rem); }
+        .timeline-item:nth-child(even) { transform: translateY(-8rem); }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: var(--ivory);
+            border: 2px solid var(--gold-primary);
+            border-radius: 50%;
+            z-index: 10;
+            transition: 0.4s;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: var(--gold-primary);
+            box-shadow: 0 0 20px var(--gold-primary);
+            width: 30px;
+            height: 30px;
+        }
+
+        .year-indicator {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(212, 175, 55, 0.05);
+            position: absolute;
+            top: -2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Legacy Section Enhancements */
+        .legacy-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 10rem;
+            align-items: center;
+        }
+
+        .legacy-image-stack {
+            position: relative;
+            padding: 0; /* Reduced padding to let image grow */
+        }
+
+        .main-legacy-img {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 30px 30px 0 var(--ivory-dark);
+            transition: var(--transition-royal);
+        }
+
+        .legacy-image-stack:hover .main-legacy-img {
+            transform: translate(-10px, -10px);
+            box-shadow: 40px 40px 0 var(--gold-primary);
+        }
+
+        .floating-accent {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 180px;
+            height: 180px;
+            background: var(--gold-foil);
+            color: var(--deep-maroon);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 20px 40px rgba(74, 4, 4, 0.2);
+            z-index: 20;
+            text-align: center;
+            border: 5px solid var(--ivory);
+            animation: floatBadge 6s ease-in-out infinite;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .floating-accent h4 { font-size: 2.5rem; margin: 0; line-height: 1; color: inherit; }
+        .floating-accent p { font-size: 0.7rem; letter-spacing: 0.1em; margin: 0; font-weight: 700; text-transform: uppercase; }
+
+        @media (max-width: 1024px) {
+            .legacy-grid { grid-template-columns: 1fr; gap: 6rem; text-align: center; }
+            .floating-accent { width: 140px; height: 140px; bottom: 0; right: 0; }
+            .timeline-dot { left: 50% !important; }
+            .timeline-wrapper { overflow-x: auto; padding: 8rem 0; }
+            .timeline-container { padding: 0 5%; }
+            .timeline-item { flex: 0 0 320px; padding: 0 1.5rem; }
+            .timeline-item:nth-child(odd) { transform: translateY(4rem); }
+            .timeline-item:nth-child(even) { transform: translateY(-4rem); }
+            
+            .pillar-grid, .motif-gallery { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .masterpiece-hero { height: auto; min-height: 70vh; padding: 120px 0 60px; }
+            .masterpiece-hero h1 { font-size: 3.5rem !important; }
+            .masterpiece-hero .serif { font-size: 1.1rem !important; letter-spacing: 0.3em !important; }
+            
+            .pillar-grid, .motif-gallery { grid-template-columns: 1fr; gap: 2rem; }
+            .pillar-section { padding: 8rem 0; }
+            .pillar-card { padding: 3rem 2rem; }
+            .pillar-card.offset-card { transform: none; }
+            
+            .legacy-section { padding-top: 8rem !important; }
+            .legacy-content h2 { font-size: 2.5rem !important; }
+            
+            .motif-card { padding: 3rem 2rem; }
+            
+            .parallax-section { padding: 10rem 0; }
+            .quote-large { font-size: 1.5rem !important; padding: 2rem 0 !important; }
+            
+            .timeline-wrapper { padding: 10rem 0; }
+            .timeline-item { flex: 0 0 280px; }
+            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { transform: none; margin-bottom: 2rem; }
+            .timeline-container { flex-direction: column; align-items: center; padding: 0; }
+            .timeline-line, .timeline-line-progress { display: none; }
+            .timeline-card { width: 100%; }
+            .year-indicator { font-size: 3rem; top: -1rem; }
+            
+            section[style*="background: var(--ivory-dark)"] div[style*="display: grid"] {
+                grid-template-columns: 1fr !important;
+                gap: 3rem !important;
+            }
+            
+            section[style*="background: var(--deep-maroon)"] h2 { font-size: 2.5rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corner Ornaments -->
+    <div class="corner-ornament corner-tl"></div>
+    <div class="corner-ornament corner-tr"></div>
+    <div class="corner-ornament corner-bl"></div>
+    <div class="corner-ornament corner-br"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="page-nav">
+        <div class="container">
+            <a href="index.html" class="logo">SHAHI</a>
+            <div class="nav-links">
+                <a href="collections.html">Virasat</a>
+                <a href="heritage.html">Parampara</a>
+                <a href="bespoke.html">Bespoke</a>
+                <a href="contact.html">Sampark</a>
+            </div>
+            <div class="nav-cta-wrap">
+                <a href="contact.html" class="nav-cta">Consultation</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Masterpiece Hero -->
+    <header class="masterpiece-hero">
+        <div class="mandala-bg"></div>
+        <div class="gold-dust-container" id="gold-dust"></div>
+        <div class="container">
+            <div class="hero-title-wrap">
+                <span class="serif" style="letter-spacing: 0.8em; color: var(--gold-primary); font-weight: 700;">THE LEGACY OF LIGHT</span>
+                <h1 class="gold-gradient-text shimmer-text" style="font-size: clamp(3rem, 10vw, 8rem); line-height: 1.1; margin: 2rem 0;">Parampara</h1>
+                <p class="serif" style="font-size: 1.5rem; letter-spacing: 0.4em; color: var(--ivory-dark); opacity: 0.8;">"Sadiyon ki Virasat, Aapki Shaan"</p>
+                <div class="ornamental-divider" style="background: var(--gold-primary); width: 300px;"></div>
+            </div>
+        </div>
+        <div class="jaali-pattern"></div>
+    </header>
+
+    <!-- Legacy Story -->
+    <section id="story" class="legacy-section" style="padding-top: 15rem;">
+        <div class="jaali-pattern" style="opacity: 0.12;"></div>
+        <div class="container">
+            <div class="legacy-grid">
+                <div class="legacy-image-stack reveal">
+                    <img src="karigari_heritage_red_gold_1777546344143.png" alt="Karigar Art" class="main-legacy-img">
+                    <div class="floating-accent" style="background: var(--gold-foil); color: var(--deep-maroon);">
+                        <h4>100+</h4>
+                        <p>Years of Pride</p>
+                    </div>
+                </div>
+                <div class="legacy-content reveal" style="text-align: center;">
+                    <span style="color: var(--royal-red); font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.9rem; display: block; margin-bottom: 2rem;">A Century of Craft</span>
+                    <h2 class="shimmer-text" style="font-size: 4rem; margin-bottom: 3rem;">Preserving <br>The Royal Art</h2>
+                    <p style="font-size: 1.1rem; line-height: 2;">Jaipur ke dil me base hamare atelier me, har gehna ek nayi kahani sunata hai. Hamare purvajon ne jo raajgharano ke liye kala banayi thi, wahi aaj 'SHAHI' ke roop me aapke samne hai.</p>
+                    <p style="font-size: 1.1rem; line-height: 2;">We don't just sell gold; we preserve the vibration of ancient craftsmanship. Every 'Nakshi' and 'Meena' work is a meditation on Indian beauty.</p>
+                    <div class="ornamental-divider" style="margin: 5rem auto 0; width: 150px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars of Craft -->
+    <section class="pillar-section">
+        <div class="gold-leaf-bg"></div>
+        <div class="container">
+            <div class="section-title reveal">
+                <span>The Three Sacred Pillars</span>
+                <h2 class="shimmer-text">Parampara of Craft</h2>
+                <div class="ornamental-divider"></div>
+            </div>
+            
+            <div class="pillar-grid">
+                <div class="pillar-card reveal">
+                    <span class="motif-icon">⬥</span>
+                    <h3>Shuddh Sona</h3>
+                    <p>24kt purity that transcends generations. Our gold is the ultimate testament to the purity of your bond and the excellence of our heritage.</p>
+                </div>
+                <div class="pillar-card offset-card reveal">
+                    <span class="motif-icon">⬥</span>
+                    <h3>Kundan Vidhi</h3>
+                    <p>The ancient Mughal art of gemstone setting. A painstaking process where each diamond is cradled in refined gold foil by master hands.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <span class="motif-icon">⬥</span>
+                    <h3>Temple Art</h3>
+                    <p>Miniature architectural wonders in gold. Inspired by the sacred motifs of Southern Indian temples, celebrating divinity in every detail.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Language of Motifs -->
+    <section style="padding: 15rem 0; background: var(--ivory);">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>The Symbolism</span>
+                <h2 class="shimmer-text">Language of Motifs</h2>
+                <div class="ornamental-divider"></div>
+            </div>
+            <div class="motif-gallery">
+                <div class="motif-card reveal">
+                    <span class="motif-icon">🦚</span>
+                    <h4 class="serif" style="color: var(--royal-red); margin-bottom: 1.5rem;">The Mayura</h4>
+                    <p>The peacock represents grace, protection, and royal lineage. It is the heart of our bridal masterpieces.</p>
+                </div>
+                <div class="motif-card reveal">
+                    <span class="motif-icon">🪷</span>
+                    <h4 class="serif" style="color: var(--royal-red); margin-bottom: 1.5rem;">The Kamal</h4>
+                    <p>The lotus symbolizes the unfolding of purity and spiritual awakening. A motif for the serene and powerful woman.</p>
+                </div>
+                <div class="motif-card reveal">
+                    <span class="motif-icon">🌙</span>
+                    <h4 class="serif" style="color: var(--royal-red); margin-bottom: 1.5rem;">The Chandra</h4>
+                    <p>The crescent moon, a symbol of eternal time and the soft radiance of Indian femininity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artisan Spotlight -->
+    <section class="parallax-section" style="padding: 20rem 0; background-image: linear-gradient(rgba(42, 2, 2, 0.8), rgba(42, 2, 2, 0.8)), url('karigari_heritage_red_gold_1777546344143.png');">
+        <div class="container text-center">
+            <div class="reveal">
+                <h2 class="quote-large" style="color: white; border-top: 1px solid var(--gold-primary); border-bottom: 1px solid var(--gold-primary); padding: 4rem 0;">"Hamare haath sone ko nahi, sadiyon ki parampara ko tarashte hain."</h2>
+                <span style="font-family: 'Cinzel'; font-weight: 700; color: var(--gold-light); letter-spacing: 0.5em; display: block; margin-top: 3rem;">— THE MASTER KARIGAR ATELIER</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Journey Through Time -->
+    <section style="padding: 15rem 0; background: #fff; overflow: hidden;">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>The Chronology</span>
+                <h2 class="shimmer-text">A Journey Through Time</h2>
+                <div class="ornamental-divider"></div>
+            </div>
+            
+            <div class="timeline-wrapper" id="timeline-drag">
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-line-progress" id="timeline-progress"></div>
+                    
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="year-indicator">1924</div>
+                        <div class="timeline-card">
+                            <img src="timeline_1924_atelier.png" alt="1924 Atelier" class="timeline-img">
+                            <h3 class="serif" style="color: var(--gold-primary); margin-bottom: 1rem;">1924</h3>
+                            <h4 class="serif" style="font-size: 1rem; margin-bottom: 1.5rem;">The First Forge</h4>
+                            <p>Pandit Shahi Ram establishes the first royal atelier in Jaipur's Johari Bazaar.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="year-indicator">1968</div>
+                        <div class="timeline-card">
+                            <img src="timeline_1968_kundan.png" alt="1968 Kundan" class="timeline-img">
+                            <h3 class="serif" style="color: var(--gold-primary); margin-bottom: 1rem;">1968</h3>
+                            <h4 class="serif" style="font-size: 1rem; margin-bottom: 1.5rem;">Signature Kundan</h4>
+                            <p>Perfecting the 'Kundan Vidhi' that would become the benchmark for Indian luxury.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="year-indicator">1995</div>
+                        <div class="timeline-card">
+                            <img src="timeline_1995_global.png" alt="1995 Global" class="timeline-img">
+                            <h3 class="serif" style="color: var(--gold-primary); margin-bottom: 1rem;">1995</h3>
+                            <h4 class="serif" style="font-size: 1rem; margin-bottom: 1.5rem;">Global Legacy</h4>
+                            <p>First international showcase, redefining Indian heritage for the global elite.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="year-indicator">2024</div>
+                        <div class="timeline-card">
+                            <img src="timeline_2024_digital.png" alt="2024 Digital" class="timeline-img">
+                            <h3 class="serif" style="color: var(--gold-primary); margin-bottom: 1rem;">2024</h3>
+                            <h4 class="serif" style="font-size: 1rem; margin-bottom: 1.5rem;">Digital Virasat</h4>
+                            <p>Ensuring every piece's story is etched in time with blockchain traceability.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Art of Care -->
+    <section style="padding: 12rem 0; background: var(--ivory-dark); text-align: center; border-top: 1px solid var(--gold-primary);">
+        <div class="container reveal">
+            <h2 class="serif shimmer-text" style="font-size: 3rem; margin-bottom: 3rem;">The Art of Care</h2>
+            <p style="max-width: 700px; margin: 0 auto 5rem; font-size: 1.1rem;">A Shahi masterpiece is an eternal bond. Preserve its glow with these time-honored rituals.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem;">
+                <div class="reveal">
+                    <h4 class="serif" style="color: var(--deep-maroon); margin-bottom: 1.5rem;">Storage</h4>
+                    <p style="font-size: 0.9rem;">Keep in the original velvet-lined box. Every piece needs its own royal chamber.</p>
+                </div>
+                <div class="reveal">
+                    <h4 class="serif" style="color: var(--deep-maroon); margin-bottom: 1.5rem;">Cleaning</h4>
+                    <p style="font-size: 0.9rem;">A soft muslin touch is all it needs. Avoid chemicals that disturb the gold's soul.</p>
+                </div>
+                <div class="reveal">
+                    <h4 class="serif" style="color: var(--deep-maroon); margin-bottom: 1.5rem;">Ritual</h4>
+                    <p style="font-size: 0.9rem;">Jewellery should be the last thing you put on and the first you take off.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 15rem 0; text-align: center; background: var(--deep-maroon); position: relative;">
+        <div class="jaali-pattern" style="opacity: 0.15;"></div>
+        <div class="container reveal">
+            <h2 style="color: var(--gold-light); font-size: 4rem; margin-bottom: 3rem;" class="shimmer-text">Begin Your Legacy</h2>
+            <p style="color: var(--ivory); opacity: 0.8; margin-bottom: 5rem; max-width: 650px; margin-left: auto; margin-right: auto; font-size: 1.2rem;">Our heritage designers are ready to translate your vision into a royal heirloom.</p>
+            <a href="contact.html" class="btn btn-gold" style="padding: 1.5rem 4rem; font-size: 1rem;">Book Private Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h2>SHAHI</h2>
+                    <p style="opacity: 0.7; line-height: 2;">Preserving the soul of Indian craftsmanship since 1924. Our ateliers in Jaipur house the most skilled master karigars dedicated to heirloom excellence.</p>
+                    <div style="display: flex; gap: 1.5rem; margin-top: 3rem;">
+                        <a href="#" class="social-glow">FB</a>
+                        <a href="#" class="social-glow">IG</a>
+                        <a href="#" class="social-glow">TW</a>
+                        <a href="#" class="social-glow">YT</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="heritage.html">Our Heritage</a></li>
+                        <li><a href="bespoke.html">Bespoke Jewelry</a></li>
+                        <li><a href="contact.html">Sampark</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Booking</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Exchange Policy</a></li>
+                        <li><a href="#">Jewelry Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>The Atelier</h4>
+                    <p style="opacity: 0.7; margin-bottom: 1.5rem; font-size: 0.9rem;">Johari Bazaar, Jaipur,<br>Rajasthan, India 302003</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Phone: +91 141 2548 7700<br>Email: royal@shahi.in</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 Shahi Virasat Jewels. All Rights Reserved. Crafted with Royal Pride.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Floating Gold Dust Effect
+        const dustContainer = document.getElementById('gold-dust');
+        if (dustContainer) {
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 3 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = 'var(--gold-light)';
+                particle.style.borderRadius = '50%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.opacity = Math.random() * 0.6;
+                particle.style.filter = 'blur(1px)';
+                
+                particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 0.6 },
+                    { transform: `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) scale(1.5)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 5000 + 5000,
+                    iterations: Infinity,
+                    easing: 'ease-in-out'
+                });
+                
+                dustContainer.appendChild(particle);
+            }
+        // Enhanced Horizontal Timeline Drag & Progress
+        const timeline = document.getElementById('timeline-drag');
+        const progress = document.getElementById('timeline-progress');
+        let isDownTimeline = false;
+        let startXTimeline;
+        let scrollLeftTimeline;
+
+        if (timeline) {
+            const updateProgress = () => {
+                const scrollPercentage = (timeline.scrollLeft / (timeline.scrollWidth - timeline.clientWidth)) * 100;
+                if (progress) progress.style.width = scrollPercentage + '%';
+            };
+
+            timeline.addEventListener('mousedown', (e) => {
+                isDownTimeline = true;
+                timeline.style.cursor = 'grabbing';
+                startXTimeline = e.pageX - timeline.offsetLeft;
+                scrollLeftTimeline = timeline.scrollLeft;
+            });
+            timeline.addEventListener('mouseleave', () => {
+                isDownTimeline = true; // Keep active to allow dragging even if mouse leaves slightly
+            });
+            window.addEventListener('mouseup', () => {
+                isDownTimeline = false;
+                if (timeline) timeline.style.cursor = 'grab';
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDownTimeline) return;
+                e.preventDefault();
+                const x = e.pageX - timeline.offsetLeft;
+                const walk = (x - startXTimeline) * 1.5; // Adjusted sensitivity
+                timeline.scrollLeft = scrollLeftTimeline - walk;
+                updateProgress();
+            });
+
+            // Initial progress
+            updateProgress();
+            // Also update on scroll (for wheel or mobile swipe)
+            timeline.addEventListener('scroll', updateProgress);
+        }
+    </script>
+</body>
+</html>
